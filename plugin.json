@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "mrsealhh.review-nav",
+  "name": "Code Review Navigator",
+  "version": "1.0.0",
+  "description": "Find symbol references and jump between files from the editor, without opening an external IDE. Text-based search for now; upgrades to semantic LSP when the host API is available.",
+  "publisher": "mrsealhh",
+  "license": "MIT",
+  "icon": "lucide:list-tree",
+  "engines": {
+    "api": 0,
+    "engine": ">=2.7.0"
+  },
+  "main": "main.js",
+  "activation": [
+    "onStartup",
+    "onEditor"
+  ],
+  "permissions": {
+    "fs": {
+      "project": {
+        "access": "read"
+      }
+    },
+    "projects": "read",
+    "workspace": "write",
+    "textEditor": [
+      "decorate",
+      "read"
+    ],
+    "notifications": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "mrsealhh.review-nav.findReferences",
+        "title": "Find References (Review)",
+        "localized": {
+          "zh-CN": {
+            "title": "查找引用（审代码）"
+          }
+        }
+      },
+      {
+        "id": "mrsealhh.review-nav.quickJump",
+        "title": "Quick Jump to Reference",
+        "localized": {
+          "zh-CN": {
+            "title": "快速跳转到引用"
+          }
+        }
+      },
+      {
+        "id": "mrsealhh.review-nav.clear",
+        "title": "Clear Reference Marks",
+        "localized": {
+          "zh-CN": {
+            "title": "清除引用标记"
+          }
+        }
+      }
+    ],
+    "panels": [
+      {
+        "id": "mrsealhh.review-nav.results",
+        "title": "References",
+        "icon": "lucide:list-tree",
+        "scope": "project",
+        "renderer": "ui",
+        "localized": {
+          "zh-CN": {
+            "title": "引用结果"
+          }
+        }
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mrsealhh.review-nav.findReferences",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "mrsealhh.review-nav.findReferences",
+        "mac": "cmd+shift+f12",
+        "other": "ctrl+shift+f12"
+      },
+      {
+        "command": "mrsealhh.review-nav.quickJump",
+        "mac": "cmd+alt+g",
+        "other": "ctrl+alt+g"
+      }
+    ]
+  },
+  "localized": {
+    "zh-CN": {
+      "name": "代码审查导航",
+      "description": "在编辑器里查找符号引用并跨文件跳转，无需打开外部 IDE。当前为文本搜索，宿主语义 LSP 接口可用后自动升级。"
+    }
+  }
+}
